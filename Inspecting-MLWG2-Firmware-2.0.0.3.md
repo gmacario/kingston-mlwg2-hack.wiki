@@ -281,15 +281,13 @@ fi
 #Initialize Wan Check Status
 /usr/sbin/nvram set WanCheckStatus=0
 
-#--Gemtek Add for fix MAC learning issue. For request, disable MAC learning func
-tion
+#--Gemtek Add for fix MAC learning issue. For request, disable MAC learning function
 router_mode=`nvram get RouterMode`
 if [ "$router_mode" != 0 ] ; then
         switch reg w 0x94 1000
 fi
 
-# Ralink recommends to set this for SmartBits test: 3f502b28+bit8~9:0 => 3f50 2
-[1011] 28 => 3f50 2 [1000] 28
+# Ralink recommends to set this for SmartBits test: 3f502b28+bit8~9:0 => 3f50 2 [1011] 28 => 3f50 2 [1000] 28
 #switch reg w 0xc8 3f502828
 
 # Initialize LAN interface
