@@ -1,9 +1,9 @@
-Prerequisite: create file "xxx" on root directory of USB pendrive
+Prerequisite: create file "xxx" on root directory of USB pendrive (see [[Get a command shell on MLWG2]]), then
 
 ```
 $ telnet 192.168.101.254
 ```
-Login as admin.
+Login as admin to get a BusyBox shell.
 
 #### cat /proc/version
 Result
@@ -138,4 +138,4 @@ nvram upgrade $FW_buf2
 exit 0
 ```
 
-TODO
+<!-- EOF -->
