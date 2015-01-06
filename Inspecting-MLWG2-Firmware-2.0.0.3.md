@@ -169,6 +169,13 @@ drwxr-xr-x   18 0        0               0 ..
 drwxr-xr-x    9 0        0               0 .
 ```
 
+#### cat /etc_ro/inittab
+Result
+```
+::sysinit:/etc_ro/rcS
+ttyS1::respawn:/bin/sh
+```
+
 #### cat /etc_ro/rcS
 Result
 ```
