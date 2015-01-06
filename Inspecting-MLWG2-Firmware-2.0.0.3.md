@@ -1,4 +1,4 @@
-Prerequisite: create file "xxx" on root directory of USB pendrive (see [[Get a command shell on MLWG2]]), then
+Prerequisite: create file "xxx" on root directory of USB pendrive (see [[Login to a command shell on MLWG2]]), then
 
 ```
 $ telnet 192.168.201.254
