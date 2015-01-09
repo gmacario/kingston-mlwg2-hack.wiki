@@ -1,7 +1,7 @@
 Install the following packages:
 
 ```
-$ sudo apt-get install tftpd-hpa tftp
+$ sudo apt-get install tftpd-hpa tftp-hpa
 ```
 
 The files to be served must be placed under `/var/lib/tftpboot` and must be world readable - for example:
