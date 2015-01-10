@@ -414,9 +414,22 @@ config wifi-iface
 root@OpenWrt:/#
 ```
 
-### Reconfigure eth0 networking
+### Reconfigure networking
 
-From the serial console edit file '/etc/config/network' to take a staic IP address in your local network (example: 192.168.12.50)
+From the serial console use the `uci` command to take a static
+IP address in your local network and use Google DNS
+(replace `x` and `y` appropriately)
+
+```
+$ uci set network.lan.netmask=255.255.255.0
+$ uci set network.lan.ipaddr=192.168.x.y
+$ uci set network.lan.gateway=192.168.x.z
+$ uci set network.lan.broadcast=192.168.x.255
+$ uci set network.lan.dns="8.8.4.4 8.8.8.8"
+$ uci commit network
+```
+
+As an alternative, directly edit file `/etc/config/network`
 
 ```
 $ vi /etc/config/network
@@ -428,7 +441,15 @@ Then restart networking
 $ /etc/init.d/network restart
 ```
 
+TODO: Configure WiFi
+
+```
+TODO: uci set wireless.@wifi-device[0].disabled=0
+TODO: uci commit wireless
+```
+
 Verify that the network configuration has changed accordingly
+(in this example we had `network.lan.ipaddr=192.168.12.50`)
 
 ```
 root@OpenWrt:/# ifconfig
@@ -470,24 +491,22 @@ lo        Link encap:Local Loopback
 root@OpenWrt:/#
 ```
 
-Test: try pinging the TFTP server
-
+Perform some tests:
+1. From the MLWG2, try pinging another host in the same subnet -
+for instance, the TFTP server
 ```
-root@OpenWrt:/# ping -c 5 192.168.12.20
-PING 192.168.12.20 (192.168.12.20): 56 data bytes
-64 bytes from 192.168.12.20: seq=0 ttl=64 time=1.040 ms
-64 bytes from 192.168.12.20: seq=1 ttl=64 time=0.540 ms
-64 bytes from 192.168.12.20: seq=2 ttl=64 time=0.500 ms
-64 bytes from 192.168.12.20: seq=3 ttl=64 time=0.580 ms
-64 bytes from 192.168.12.20: seq=4 ttl=64 time=0.480 ms
-
---- 192.168.12.20 ping statistics ---
-5 packets transmitted, 5 packets received, 0% packet loss
-round-trip min/avg/max = 0.480/0.628/1.040 ms
-root@OpenWrt:/#
+# ping <tftp_server_ip>
+```
+2. Now try pinging a well known server - for instance, Google DNS
+```
+# ping 8.8.8.8
+```
+3. From the TFTP server do a port scan of the MLWG2
+```
+$ sudo nmap <device_ip>
 ```
 
-From the TFTP server do a port scan of 192.168.12.50
+Sample result (in this example we had `tftp_server_ip=192.168.12.20` and `device_ip=192.168.12.50`):
 
 ```
 gmacario@kruk:~$ sudo nmap 192.168.12.50
