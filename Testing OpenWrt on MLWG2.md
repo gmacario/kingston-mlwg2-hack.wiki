@@ -414,46 +414,220 @@ config wifi-iface
 root@OpenWrt:/#
 ```
 
-### Configuring eth0 networking
+### Reconfigure eth0 networking
 
-Let us take a static IP address in the same segment of the TFTP server
+From the serial console edit file '/etc/config/network' to take a staic IP address in your local network (example: 192.168.12.50)
 
 ```
-root@OpenWrt:/# ifconfig eth0 add 192.168.12.50 netmask 255.255.255.0 up
-root@OpenWrt:/# ifconfig eth0
-eth0      Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+$ vi /etc/config/network
+```
+
+Then restart networking
+
+```
+$ /etc/init.d/network restart
+```
+
+Verify that the network configuration has changed accordingly
+
+```
+root@OpenWrt:/# ifconfig
+br-lan    Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
           inet addr:192.168.12.50  Bcast:192.168.12.255  Mask:255.255.255.0
+          inet6 addr: fdb9:de23:f3ae::1/60 Scope:Global
           inet6 addr: fe80::226:b7ff:fe08:e0a2/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:3336 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:143 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:23 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:12 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:2072 (2.0 KiB)  TX bytes:1520 (1.4 KiB)
+
+eth0      Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          inet6 addr: fe80::226:b7ff:fe08:e0a2/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:934 errors:0 dropped:1 overruns:0 frame:0
+          TX packets:64 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000
-          RX bytes:401947 (392.5 KiB)  TX bytes:18107 (17.6 KiB)
+          RX bytes:130692 (127.6 KiB)  TX bytes:9079 (8.8 KiB)
           Interrupt:5
 
+eth0.1    Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:24 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:2118 (2.0 KiB)  TX bytes:1566 (1.5 KiB)
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:2126 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:2126 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:147326 (143.8 KiB)  TX bytes:147326 (143.8 KiB)
+
 root@OpenWrt:/#
 ```
 
-Try pinging the TFTP server ==> does not work
+Test: try pinging the TFTP server
 
 ```
-root@OpenWrt:/# ping -n 192.168.12.20
+root@OpenWrt:/# ping -c 5 192.168.12.20
 PING 192.168.12.20 (192.168.12.20): 56 data bytes
-^C
+64 bytes from 192.168.12.20: seq=0 ttl=64 time=1.040 ms
+64 bytes from 192.168.12.20: seq=1 ttl=64 time=0.540 ms
+64 bytes from 192.168.12.20: seq=2 ttl=64 time=0.500 ms
+64 bytes from 192.168.12.20: seq=3 ttl=64 time=0.580 ms
+64 bytes from 192.168.12.20: seq=4 ttl=64 time=0.480 ms
+
 --- 192.168.12.20 ping statistics ---
-297 packets transmitted, 0 packets received, 100% packet loss
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 0.480/0.628/1.040 ms
 root@OpenWrt:/#
 ```
 
-Try port scan of 192.168.12.50 from the TFTP server
+From the TFTP server do a port scan of 192.168.12.50
 
 ```
 gmacario@kruk:~$ sudo nmap 192.168.12.50
 
-Starting Nmap 6.40 ( http://nmap.org ) at 2015-01-09 14:44 CET
-Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
-Nmap done: 1 IP address (0 hosts up) scanned in 0.50 seconds
+Starting Nmap 6.40 ( http://nmap.org ) at 2015-01-09 15:21 CET
+Nmap scan report for denerg12050.polito.it (192.168.12.50)
+Host is up (0.00043s latency).
+Not shown: 995 closed ports
+PORT   STATE SERVICE
+21/tcp open  ftp
+22/tcp open  ssh
+23/tcp open  telnet
+53/tcp open  domain
+80/tcp open  http
+MAC Address: 00:26:B7:08:E0:A2 (Kingston Technology Company)
+
+Nmap done: 1 IP address (1 host up) scanned in 90.79 seconds
 gmacario@kruk:~$
+```
+
+Accessing OpenWrt web interface
+-------------------------------
+
+Prerequisites:
+1. Ethernet networking properly setup.
+2. Another machine on the same Ethernet segment with a recent web browser
+
+From the other machine browse the device (example: http://129.168.12.50/)
+
+> Authorization Required
+>
+> Please enter your usename and password.
+>
+> * Username: root
+> * Password:
+
+Note: the first time you power up the device there is no password and you can just select "Login".
+
+You will be reminded
+
+> No password set!
+>
+> There is no password set on this router.
+> Please configure a root password to protect the web interface and enable SSH.
+>
+> Go to password configuration...
+
+From LuCI: System > Administration
+
+> Router Password
+>
+> Changes the administrator password for accessing the device
+>
+> * Password:
+> * Confirmation:
+
+Provide a new password, then select "Save & Apply".
+
+Flashing OpenWrt image on the MLWG2
+-----------------------------------
+
+From LuCI: System > Backup / Flash Firmware
+
+Flash new firmware image - Upload a sysupgrade-compatible image here to replace the running firmware. Check "Keep settings" to retain the current configuration (requires an OpenWrt compatible firmware image).
+
+* Keep settings: Yes
+* Image: .../20150107-1419-OpenWrt_CC_images/openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+
+Then select "Flash image..."
+
+> Flash Firmware - Verify
+>
+> The flash image was uploaded.
+> Below is the checksum and file size listed, compare them with the original
+> file to ensure data integrity.
+> Click "Proceed" below to start the flash procedure.
+>
+> * Checksum: 5e413331373e88978fde018724b723a0
+> * Size: 6.75 MB (15.38 MB available)
+> * Configuration files will be kept.
+
+Verify that the displayed checksum matches the one returned by "md5sum _filename_".
+
+Select "Proceed"
+
+> DO NOT POWER OFF THE DEVICE
+
+(optional) Verify running processes from the serial console
+
+```
+root@OpenWrt:/# ps
+  PID USER       VSZ STAT COMMAND
+    1 root      1496 S    /sbin/procd
+    2 root         0 SW   [kthreadd]
+    3 root         0 SW   [ksoftirqd/0]
+    4 root         0 SW   [kworker/0:0]
+    5 root         0 SW<  [kworker/0:0H]
+    6 root         0 SW   [kworker/u2:0]
+    7 root         0 SW<  [khelper]
+    8 root         0 SW   [kworker/u2:1]
+   69 root         0 SW<  [writeback]
+   72 root         0 SW<  [bioset]
+   74 root         0 SW<  [kblockd]
+  110 root         0 SW   [kswapd0]
+  157 root         0 SW   [fsnotify_mark]
+  184 root         0 RW   [spi32766]
+  222 root         0 SW<  [deferwq]
+  231 root         0 SW   [khubd]
+  384 root      1532 S    /bin/ash --login
+  553 root         0 SW<  [ipv6_addrconf]
+  638 root         0 SW<  [cfg80211]
+  985 root      1520 S    /usr/sbin/telnetd -F -l /bin/login.sh
+ 3853 root         0 SW   [kworker/0:2]
+ 5377 root      1624 S    {sysupgrade} /bin/sh /sbin/sysupgrade /tmp/firmware.
+ 5414 root      1624 S    {sysupgrade} /bin/sh /sbin/sysupgrade /tmp/firmware.
+ 5415 root       960 R    mtd -j /tmp/sysupgrade.tgz write - firmware
+ 5421 root      1516 S    cat /tmp/firmware.img
+ 5423 root      1524 R    ps
+root@OpenWrt:/#
+```
+
+FIXME: The system has rebooted and reverted to the factory RaLink firmware (WHY???)
+
+```
+root@OpenWrt:/#
+root@OpenWrt:/#
+root@OpenWrt:/#
+root@OpenWrt:/# [  582.140000] reboot: Restarting system
+
+
+U-Boot 1.1.3 (Dec 30 2013 - 10:32:24)
+
+Board: Ralink APSoC DRAM:  64 MB
+relocate_code Pointer at: 83fb4000
+enable ephy clock...done. rf reg 29 = 5
+SSC disabled.
+******************************
+Software System Reset Occurred
+******************************
+spi_wait_nsec: 29
 ```
 
 TODO
