@@ -814,7 +814,119 @@ root@OpenWrt:~#
 
 TODO: sysupgrade --test xxx.bin
 
-TODO
+Booting OpenWrt from Flash
+--------------------------
+
+Power up MLWG2 without pressing any other button.
+
+Watch the serial console for the following message
+
+```
+[   27.640000] br-lan: port 1(eth0.1) entered forwarding state
+[   29.640000] br-lan: port 1(eth0.1) entered forwarding state
+procd: - init complete -
+```
+
+The configuration should be the same as from last boot.
+
+Assuming that you had changed the IP address and set the root password,
+try to login via ssh
+
+```
+$ ssh root@192.168.64.50
+```
+
+You should be able to login to a shell after providing the root password.
+
+Halt the system by typing
+
+```
+root@OpenWrt:~# sync
+root@OpenWrt:~# sync
+root@OpenWrt:~# halt
+root@OpenWrt:~#
+```
+
+Watch the serial console for the following messages
+
+```
+...
+procd: - shutdown -
+[  178.520000] br-lan: port 1(eth0.1) entered disabled state
+[  178.520000] device eth0.1 left promiscuous mode
+[  178.540000] device eth0 left promiscuous mode
+[  178.540000] br-lan: port 1(eth0.1) entered disabled state
+[  178.590000] IPv6: ADDRCONF(NETDEV_UP): eth0.1: link is not ready
+procd:[  182.030000] reboot: System halted
+```
+
+The blue LEDs should then turn off.
+
+Boot in failsafe mode
+---------------------
+
+Reference: http://wiki.openwrt.org/doc/howto/generic.failsafe
+
+Power up MLWG2 while keeping the "Reset" pin pressed.
+
+Watch the serial console for the following message
+
+```
+[   27.640000] br-lan: port 1(eth0.1) entered forwarding state
+[   29.640000] br-lan: port 1(eth0.1) entered forwarding state
+procd: - init complete -
+```
+
+TODO: Not sure whether the Reset pin works.
+
+Triggering failsafe mode by pressing "f" key and "enter" on the serial console
+does seem to work, though.
+
+```
+procd: - preinit -
+[    9.410000] 8021q: adding VLAN 0 to HW filter on device eth0
+[    9.520000] random: mktemp urandom read with 79 bits of entropy available
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+f
+- failsafe -
+
+
+BusyBox v1.22.1 (2015-01-06 02:30:44 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+ash: can't access tty; job control turned off
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ CHAOS CALMER (Bleeding Edge, r43860)
+ -----------------------------------------------------
+  * 1 1/2 oz Gin            Shake with a glassful
+  * 1/4 oz Triple Sec       of broken ice and pour
+  * 3/4 oz Lime Juice       unstrained into a goblet.
+  * 1 1/2 oz Orange Juice
+  * 1 tsp. Grenadine Syrup
+ -----------------------------------------------------
+================= FAILSAFE MODE active ================
+special commands:
+* firstboot          reset settings to factory defaults
+* mount_root     mount root-partition with config files
+
+after mount_root:
+* passwd                         change root's password
+* /etc/config               directory with config files
+
+for more help see:
+http://wiki.openwrt.org/doc/howto/generic.failsafe
+=======================================================
+
+root@(none):/# [   42.710000] random: nonblocking pool is initialized
+
+root@(none):/#
+```
 
 Verify GPIO
 -----------------
