@@ -531,10 +531,11 @@ Accessing OpenWrt web interface
 -------------------------------
 
 Prerequisites:
-1. Ethernet networking properly setup.
-2. Another machine on the same Ethernet segment with a recent web browser
 
-From the other machine browse the device (example: http://129.168.12.50/)
+1. Ethernet networking properly setup.
+2. A PC on the same Ethernet segment with a recent web browser installed
+
+Browse the device from the PC (example: http://129.168.12.50/)
 
 > Authorization Required
 >
@@ -543,7 +544,7 @@ From the other machine browse the device (example: http://129.168.12.50/)
 > * Username: root
 > * Password:
 
-Note: the first time you power up the device there is no password and you can just select "Login".
+Note: the first time you power up the device no password is set and you can just select "Login".
 
 You will be reminded
 
@@ -648,6 +649,170 @@ Software System Reset Occurred
 ******************************
 spi_wait_nsec: 29
 ```
+
+
+Possible workarounds:
+
+1. Install OpenWrt from the slock MLWG2 bootloader
+2. Use commandline (sysupgrade) tool
+
+### Install OpenWrt from the slock MLWG2 bootloader
+
+Logged into the TFTP server, copy the image file on the TFTP root directory
+
+```
+$ cd /var/lib/tftpboot
+$ sudo scp  .../20150107-1419-OpenWrt_CC_images/openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin .
+```
+
+(Optionnal) Verify the image checksum
+
+```
+ubuntu@ubuntu:/var/lib/tftpboot$ md5sum openwrt-ramips-mt7620-mlwg2-*
+5e413331373e88978fde018724b723a0  openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+ubuntu@ubuntu:/var/lib/tftpboot$
+```
+
+Make sure the MLWG2 is fully charged and connected to the power supply.
+
+Power up the MLWG2 while keeping the "2" key pressed on the terminal emulator
+
+```
+U-Boot 1.1.3 (Dec 30 2013 - 10:32:24)
+
+Board: Ralink APSoC DRAM:  64 MB
+relocate_code Pointer at: 83fb4000
+enable ephy clock...done. rf reg 29 = 5
+SSC disabled.
+spi_wait_nsec: 29
+spi device id: c2 20 18 c2 20 (2018c220)
+find flash: MX25L12805D
+raspi_read: from:30000 len:1000
+raspi_read: from:30000 len:1000
+============================================
+Ralink UBoot Version: 4.1.1.0
+--------------------------------------------
+ASIC 7620_MP (Port5<->None)
+DRAM component: 512 Mbits DDR, width 16
+DRAM bus: 16 bit
+Total memory: 64 MBytes
+Flash component: SPI Flash
+Date:Dec 30 2013  Time:10:32:24
+============================================
+icache: sets:512, ways:4, linesz:32 ,total:65536
+dcache: sets:256, ways:4, linesz:32 ,total:32768
+
+ ##### The CPU freq = 580 MHZ ####
+ estimate memory size =64 Mbytes
+
+Please choose the operation:
+   1: Load system code to SDRAM via TFTP.
+   2: Load system code then write to Flash via TFTP.
+   3: Boot system code via Flash (default).
+   4: Entr boot command line interface.
+   7: Load Boot Loader code then write to Flash via Serial.
+   9: Load Boot Loader code then write to Flash via TFTP.
+
+You choosed 2
+                                                                                        0
+raspi_read: from:40028 len:6
+
+
+2: System Load Linux Kernel then write to Flash via TFTP.
+ Warning!! Erase Linux in Flash then burn new one. Are you sure?(Y/N)
+```
+
+Think twice, then type `Y`
+
+```
+ Please Input new ones /or Ctrl-C to discard
+        Input device IP (192.168.64.90) ==:192.168.64.90
+        Input server IP (192.168.64.106) ==:192.168.64.106
+        Input Linux Kernel filename (openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin) ==:openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+```
+
+The file is downloaded then written to the Flash memory.
+When finished, then the device will reboot and load the new kernel.
+
+Verify that the new kernel is loaded - note that the first time the initialization may take longer
+
+```
+...
+[   27.030000] device eth0 entered promiscuous mode
+[   27.030000] br-lan: port 1(eth0.1) entered forwarding state
+[   27.030000] br-lan: port 1(eth0.1) entered forwarding state
+[   29.030000] br-lan: port 1(eth0.1) entered forwarding state
+[   29.410000] jffs2_scan_eraseblock(): End of filesystem marker found at 0x0
+[   29.450000] jffs2_build_filesystem(): unlocking the mtd device... done.
+[   29.450000] jffs2_build_filesystem(): erasing all blocks after the end marker... done.
+[  100.800000] jffs2: notice: (1100) jffs2_build_xattr_subsystem: complete building xattr subsystem, 0 of xdatum (0 unchecked, 0 orphan) and 0 of xref (0 dead, 0 orphan) found.
+procd: - init complete -
+```
+
+You should eventually be able to get a shell by pressing the "Enter" key
+on the serial console.
+
+```
+BusyBox v1.22.1 (2015-01-06 02:30:44 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ CHAOS CALMER (Bleeding Edge, r43860)
+ -----------------------------------------------------
+  * 1 1/2 oz Gin            Shake with a glassful
+  * 1/4 oz Triple Sec       of broken ice and pour
+  * 3/4 oz Lime Juice       unstrained into a goblet.
+  * 1 1/2 oz Orange Juice
+  * 1 tsp. Grenadine Syrup
+ -----------------------------------------------------
+root@OpenWrt:/#
+```
+
+Congratulations! You just upgraded your Flash memory with OpenWrt.
+
+### Use commandline (sysupgrade) tool
+
+```
+root@OpenWrt:~# sysupgrade
+Usage: /sbin/sysupgrade [<upgrade-option>...] <image file or URL>
+       /sbin/sysupgrade [-q] [-i] <backup-command> <file>
+
+upgrade-option:
+        -d <delay>   add a delay before rebooting
+        -f <config>  restore configuration from .tar.gz (file or url)
+        -i           interactive mode
+        -c           attempt to preserve all changed files in /etc/
+        -n           do not save configuration over reflash
+        -T | --test
+                     Verify image and config .tar.gz but do not actually flash.
+        -F | --force
+                     Flash image even if image checks fail, this is dangerous!
+        -q           less verbose
+        -v           more verbose
+        -h | --help  display this help
+
+backup-command:
+        -b | --create-backup <file>
+                     create .tar.gz of files specified in sysupgrade.conf
+                     then exit. Does not flash an image. If file is '-',
+                     i.e. stdout, verbosity is set to 0 (i.e. quiet).
+        -r | --restore-backup <file>
+                     restore a .tar.gz created with sysupgrade -b
+                     then exit. Does not flash an image. If file is '-',
+                     the archive is read from stdin.
+        -l | --list-backup
+                     list the files that would be backed up when calling
+                     sysupgrade -b. Does not create a backup file.
+
+root@OpenWrt:~#
+```
+
+TODO: sysupgrade --test xxx.bin
 
 TODO
 
