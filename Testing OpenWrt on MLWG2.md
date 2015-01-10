@@ -16,8 +16,8 @@ Prerequisites
 
 * Serial console for the MLWG2 - See [xxx] for details
 * A USB to 3.3V TTL dongle
-* A terminal emulator to control the serial console - See [xxx]
-* A machine configured as a TFTP server - See [xxx]
+* A terminal emulator to control the serial console - See [[TODO]]
+* A machine configured as a TFTP server - See [[Installing TFTP Server on Ubuntu 14.04.1]]
 * Ethernet cable to connect the MLWG2 to the TFTP server
 
 Preparation
@@ -30,19 +30,55 @@ Launch the terminal emulator to control the MLWG2 serial console
 
 Connect the Ethernet port in the MLWG2 to the TFTP server via the Ethernet cable
 
-Booting OpenWrt from TFTP
--------------------------
+Booting OpenWrt with initramfs image loaded from TFTP
+-----------------------------------------------------
 
-Keep the RESET button pressed, then turn on the MLWG2
-while pressing the "1" key on the terminal emulator.
+Power up the MLWG2 while keeping the "1" key pressed on the terminal emulator
 
 ```
-TODO: Paste contents from 20150109-1413-mlwg2-openwrt-boot.txt
+U-Boot 1.1.3 (Dec 30 2013 - 10:32:24)
+
+Board: Ralink APSoC DRAM:  64 MB
+relocate_code Pointer at: 83fb4000
+enable ephy clock...done. rf reg 29 = 5
+SSC disabled.
+spi_wait_nsec: 29
+spi device id: c2 20 18 c2 20 (2018c220)
+find flash: MX25L12805D
+raspi_read: from:30000 len:1000
+raspi_read: from:30000 len:1000
+============================================
+Ralink UBoot Version: 4.1.1.0
+--------------------------------------------
+ASIC 7620_MP (Port5<->None)
+DRAM component: 512 Mbits DDR, width 16
+DRAM bus: 16 bit
+Total memory: 64 MBytes
+Flash component: SPI Flash
+Date:Dec 30 2013  Time:10:32:24
+============================================
+icache: sets:512, ways:4, linesz:32 ,total:65536
+dcache: sets:256, ways:4, linesz:32 ,total:32768
+
+ ##### The CPU freq = 580 MHZ ####
+ estimate memory size =64 Mbytes
+
+Please choose the operation:
+   1: Load system code to SDRAM via TFTP.
+   2: Load system code then write to Flash via TFTP.
+   3: Boot system code via Flash (default).
+   4: Entr boot command line interface.
+   7: Load Boot Loader code then write to Flash via Serial.
+   9: Load Boot Loader code then write to Flash via TFTP.
+
+You choosed 1
 ```
 
-Provide the following parameters to the bootloader:
+Provide the proper parameters to the bootloader - in our example:
 
-* TODO
+* Input device IP: 192.168.64.90
+* Input server IP: 192.168.64.106
+* Input Linux Kernel filename: openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
 
 Watch the serial console for the following messages
 
@@ -441,13 +477,6 @@ Then restart networking
 $ /etc/init.d/network restart
 ```
 
-TODO: Configure WiFi
-
-```
-TODO: uci set wireless.@wifi-device[0].disabled=0
-TODO: uci commit wireless
-```
-
 Verify that the network configuration has changed accordingly
 (in this example we had `network.lan.ipaddr=192.168.12.50`)
 
@@ -527,8 +556,8 @@ Nmap done: 1 IP address (1 host up) scanned in 90.79 seconds
 gmacario@kruk:~$
 ```
 
-Accessing OpenWrt web interface
--------------------------------
+Accessing OpenWrt web interface (LuCI)
+--------------------------------------
 
 Prerequisites:
 
@@ -665,7 +694,7 @@ $ cd /var/lib/tftpboot
 $ sudo scp  .../20150107-1419-OpenWrt_CC_images/openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin .
 ```
 
-(Optionnal) Verify the image checksum
+(Optional) Verify the image checksum
 
 ```
 ubuntu@ubuntu:/var/lib/tftpboot$ md5sum openwrt-ramips-mt7620-mlwg2-*
@@ -928,10 +957,55 @@ root@(none):/# [   42.710000] random: nonblocking pool is initialized
 root@(none):/#
 ```
 
-Verify GPIO
------------------
+Testing Wi-Fi
+-------------
 
-### TODO
+### Configure and enable Wi-Fi
+
+Referemce: http://wiki.openwrt.org/doc/uci/wireless
+
+```
+$ uci set wireless.@wifi-iface[0].ssid=OpenWRT-MLWG2
+$ uci set wireless.@wifi-iface[0].encryption=psk2
+$ uci set wireless.@wifi-iface[0].key="MySecret"
+$ uci set wireless.@wifi-device[0].disabled=0
+$ uci commit wireless
+$ wifi
+```
+
+Verify configuration
+
+```
+root@OpenWrt:~# uci show wireless
+wireless.radio0=wifi-device
+wireless.radio0.type=mac80211
+wireless.radio0.channel=11
+wireless.radio0.hwmode=11g
+wireless.radio0.path=10180000.wmac
+wireless.radio0.htmode=HT20
+wireless.radio0.disabled=0
+wireless.@wifi-iface[0]=wifi-iface
+wireless.@wifi-iface[0].device=radio0
+wireless.@wifi-iface[0].network=lan
+wireless.@wifi-iface[0].mode=ap
+wireless.@wifi-iface[0].encryption=none
+wireless.@wifi-iface[0].ssid=OpenWRT-MLWG2
+root@OpenWrt:~#
+```
+
+Now connect to Wi-Fi SSID "OpenWRT-MLWG2" ==> Success!
+
+You can also verify status on LuCI: http://192.168.64.90/
+Network > Wifi
+
+Tested with
+* uci set wireless.@wifi-iface[0].encryption=none (default)
+* uci set wireless.@wifi-iface[0].encryption=psk2
+
+Verifying GPIO
+--------------
+
+TODO
 
 ```
 TODO
