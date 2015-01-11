@@ -1095,6 +1095,297 @@ Confirm when requested, the browser will show
 
 Then reboot with default configuration.
 
+Testing GPIO (again)
+--------------------
+
+From http://wiki.openwrt.org/doc/devel/add.new.device
+
+### Testing GPIO LEDs
+
+TODO
+
+### Testing GPIO buttons
+
+
+Execute the `/sbin/buttons.sh` command from serial console
+after booting in failsafe mode:
+
+```
+BusyBox v1.22.1 (2015-01-06 02:30:44 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+ash: can't access tty; job control turned off
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ CHAOS CALMER (Bleeding Edge, r43860)
+ -----------------------------------------------------
+  * 1 1/2 oz Gin            Shake with a glassful
+  * 1/4 oz Triple Sec       of broken ice and pour
+  * 3/4 oz Lime Juice       unstrained into a goblet.
+  * 1 1/2 oz Orange Juice
+  * 1 tsp. Grenadine Syrup
+ -----------------------------------------------------
+================= FAILSAFE MODE active ================
+special commands:
+* firstboot          reset settings to factory defaults
+* mount_root     mount root-partition with config files
+
+after mount_root:
+* passwd                         change root's password
+* /etc/config               directory with config files
+
+for more help see:
+http://wiki.openwrt.org/doc/howto/generic.failsafe
+=======================================================
+
+root@(none):/# [   41.940000] random: nonblocking pool is initialized
+
+root@(none):/#
+root@(none):/# /sbin/buttons.sh
+[GPIO0] value 0
+sh: write error: Device or resource busy
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio1/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio1/value': N[   62.040000] rt2880-pinmux pinctrl.1: pin 3 is not set to gpio mux
+o such file or d[   62.060000] rt2880-pinmux pinctrl.1: request() failed for pin 3
+irectory
+[GPIO1[   62.080000] rt2880-pinmux pinctrl.1: pin-3 (pio:3) status -22
+] value
+sh: write error: Invalid argument
+sh:[   62.100000] rt2880-pinmux pinctrl.1: pin 4 is not set to gpio mux
+ write error: De[   62.100000] rt2880-pinmux pinctrl.1: request() failed for pin 4
+vice or resource[   62.130000] rt2880-pinmux pinctrl.1: pin-4 (pio:4) status -22
+ busy
+/sbin/buttons.sh: line 10: can't create /[   62.140000] rt2880-pinmux pinctrl.1: pin 5 is not set to gpio mux
+sys/class/gpio/g[   62.160000] rt2880-pinmux pinctrl.1: request() failed for pin 5
+pio2/direction: [   62.170000] rt2880-pinmux pinctrl.1: pin-5 (pio:5) status -22
+nonexistent directory
+cat: can't open '/sys/cla[   62.190000] rt2880-pinmux pinctrl.1: pin 6 is not set to gpio mux
+ss/gpio/gpio2/va[   62.210000] rt2880-pinmux pinctrl.1: request() failed for pin 6
+lue': No such fi[   62.220000] rt2880-pinmux pinctrl.1: pin-6 (pio:6) status -22
+le or directory
+[GPIO2] value
+sh: write error[   62.240000] rt2880-pinmux pinctrl.1: pin 7 is not set to gpio mux
+: Invalid argume[   62.260000] rt2880-pinmux pinctrl.1: request() failed for pin 7
+nt
+sh: write er[   62.270000] rt2880-pinmux pinctrl.1: pin-7 (pio:7) status -22
+ror: Invalid argument
+/sbin/buttons.sh: line 10[   62.290000] rt2880-pinmux pinctrl.1: pin 8 is not set to gpio mux
+: can't create /[   62.310000] rt2880-pinmux pinctrl.1: request() failed for pin 8
+sys/class/gpio/g[   62.320000] rt2880-pinmux pinctrl.1: pin-8 (pio:8) status -22
+pio3/direction: nonexistent directory
+cat: can'[   62.340000] rt2880-pinmux pinctrl.1: pin 9 is not set to gpio mux
+t open '/sys/cla[   62.360000] rt2880-pinmux pinctrl.1: request() failed for pin 9
+ss/gpio/gpio3/va[   62.370000] rt2880-pinmux pinctrl.1: pin-9 (pio:9) status -22
+lue': No such file or directory
+[   62.390000] rt2880-pinmux pinctrl.1: pin 10 is not set to gpio mux
+
+sh: write error[   62.410000] rt2880-pinmux pinctrl.1: request() failed for pin 10
+: Invalid argume[   62.410000] rt2880-pinmux pinctrl.1: pin-10 (pio:10) status -22
+nt
+sh: write error: Invalid argument
+/sbin/but[   62.440000] rt2880-pinmux pinctrl.1: pin 11 is not set to gpio mux
+tons.sh: line 10[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 11
+: can't create /[   62.440000] rt2880-pinmux pinctrl.1: pin-11 (pio:11) status -22
+sys/class/gpio/gpio4/direction: nonexistent dire[   62.440000] rt2880-pinmux pinctrl.1: pin 12 is not set to gpio mux
+ctory
+cat: can'[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 12
+t open '/sys/cla[   62.440000] rt2880-pinmux pinctrl.1: pin-12 (pio:12) status -22
+[   62.440000] rt2880-pinmux pinctrl.1: pin 13 is not set to gpio mux
+
+[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 13
+
+sh: write error[   62.440000] rt2880-pinmux pinctrl.1: pin-13 (pio:13) status -22
+: Invalid argument
+sh: write error: Invalid arg[   62.440000] rt2880-pinmux pinctrl.1: pin 14 is not set to gpio mux
+ument
+/sbin/but[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 14
+tons.sh: line 10[   62.440000] rt2880-pinmux pinctrl.1: pin-14 (pio:14) status -22
+: can't create /sys/class/gpio/gpio5/direction: [   62.440000] rt2880-pinmux pinctrl.1: pin 15 is not set to gpio mux
+nonexistent dire[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 15
+ctory
+cat: can'[   62.440000] rt2880-pinmux pinctrl.1: pin-15 (pio:15) status -22
+t open '/sys/class/gpio/gpio5/value': No such fi[   62.440000] rt2880-pinmux pinctrl.1: pin 16 is not set to gpio mux
+[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 16
+
+[   62.440000] rt2880-pinmux pinctrl.1: pin-16 (pio:16) status -22
+
+sh: write error: Invalid argument
+sh: write er[   62.440000] rt2880-pinmux pinctrl.1: pin 17 is not set to gpio mux
+ror: Invalid arg[   62.440000] rt2880-pinmux pinctrl.1: request() failed for pin 17
+ument
+/sbin/but[   62.770000] rt2880-pinmux pinctrl.1: pin-17 (pio:17) status -22
+tons.sh: line 10: can't create /sys/class/gpio/g[   62.790000] rt2880-pinmux pinctrl.1: pin 18 is not set to gpio mux
+pio6/direction: [   62.810000] rt2880-pinmux pinctrl.1: request() failed for pin 18
+nonexistent dire[   62.810000] rt2880-pinmux pinctrl.1: pin-18 (pio:18) status -22
+ctory
+cat: can't open '/sys/class/gpio/gpio6/va[   62.840000] rt2880-pinmux pinctrl.1: pin 19 is not set to gpio mux
+lue': No such fi[   62.860000] rt2880-pinmux pinctrl.1: request() failed for pin 19
+[   62.860000] rt2880-pinmux pinctrl.1: pin-19 (pio:19) status -22
+
+[GPIO6] value
+sh: write error: Invalid argume[   62.890000] rt2880-pinmux pinctrl.1: pin 20 is not set to gpio mux
+nt
+sh: write er[   62.910000] rt2880-pinmux pinctrl.1: request() failed for pin 20
+ror: Invalid arg[   62.910000] rt2880-pinmux pinctrl.1: pin-20 (pio:20) status -22
+ument
+/sbin/buttons.sh: line 10: can't create /[   62.940000] rt2880-pinmux pinctrl.1: pin 21 is not set to gpio mux
+sys/class/gpio/g[   62.960000] rt2880-pinmux pinctrl.1: request() failed for pin 21
+pio7/direction: [   62.960000] rt2880-pinmux pinctrl.1: pin-21 (pio:21) status -22
+nonexistent directory
+cat: can't open '/sys/cla[   62.990000] rt2880-pinmux pinctrl.1: pin 22 is not set to gpio mux
+ss/gpio/gpio7/va[   63.010000] rt2880-pinmux pinctrl.1: request() failed for pin 22
+lue': No such fi[   63.010000] rt2880-pinmux pinctrl.1: pin-22 (pio:22) status -22
+le or directory
+[GPIO7] value
+sh: write error[   63.040000] rt2880-pinmux pinctrl.1: pin 23 is not set to gpio mux
+: Invalid argume[   63.060000] rt2880-pinmux pinctrl.1: request() failed for pin 23
+nt
+sh: write er[   63.060000] rt2880-pinmux pinctrl.1: pin-23 (pio:23) status -22
+ror: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio8/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio8/value': No such file or directory
+[GPIO8] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio9/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio9/value': No such file or directory
+[GPIO9] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio10/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio10/value': No such file or directory
+[GPIO10] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio11/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio11/value': No such file or directory
+[GPIO11] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio12/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio12/value': No such file or directory
+[GPIO12] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio13/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio13/value': No such file or directory
+[GPIO13] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio14/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio14/value': No such file or directory
+[GPIO14] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio15/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio15/value': No such file or directory
+[GPIO15] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio16/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio16/value': No such file or directory
+[GPIO16] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio17/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio17/value': No such file or directory
+[GPIO17] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio18/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio18/value': No such file or directory
+[GPIO18] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio19/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio19/value': No such file or directory
+[GPIO19] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio20/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio20/value': No such file or directory
+[GPIO20] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio21/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio21/value': No such file or directory
+[GPIO21] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio22/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio22/value': No such file or directory
+[GPIO22] value
+sh: write error: Invalid argument
+sh: write error: Invalid argument
+/sbin/buttons.sh: line 10: can't create /sys/class/gpio/gpio23/direction: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio23/value': No such file or directory
+[GPIO23] value
+sh: write error: Invalid argument
+root@(none):/#
+```
+
+There is a lot of noise but apparently the important message is on stdout,
+let us redirect stdout to a file and ignore the rest.
+
+```
+# /sbin/buttons.sh >/tmp/buttons_off.txt
+```
+
+Repeat while keeping the "Reset" pin pressed with a paper clip
+
+```
+# /sbin/buttons.sh >/tmp/buttons_reset_pressed.txt
+```
+
+Then compare the results (we have no diff so let us use ls and md5sum)
+
+```
+root@(none):/# diff -u /tmp/buttons_off.txt /tmp/buttons_reset_pressed.txt
+ash: diff: not found
+root@(none):/# ls -la /tmp/buttons_off.txt /tmp/buttons_reset_pressed.txt
+-rw-r--r--    1 root     root           375 Jan  1 00:10 /tmp/buttons_off.txt
+-rw-r--r--    1 root     root           375 Jan  1 00:10 /tmp/buttons_reset_pressed.txt
+root@(none):/# md5sum /tmp/buttons_off.txt /tmp/buttons_reset_pressed.txt
+fc4a160a97402ee443b730ab82745986  /tmp/buttons_off.txt
+fc4a160a97402ee443b730ab82745986  /tmp/buttons_reset_pressed.txt
+root@(none):/#
+```
+
+Contents of each file
+
+```
+root@(none):/# cat /tmp/buttons_off.txt
+[GPIO0] value 0
+[GPIO1] value
+[GPIO2] value
+[GPIO3] value
+[GPIO4] value
+[GPIO5] value
+[GPIO6] value
+[GPIO7] value
+[GPIO8] value
+[GPIO9] value
+[GPIO10] value
+[GPIO11] value
+[GPIO12] value
+[GPIO13] value
+[GPIO14] value
+[GPIO15] value
+[GPIO16] value
+[GPIO17] value
+[GPIO18] value
+[GPIO19] value
+[GPIO20] value
+[GPIO21] value
+[GPIO22] value
+[GPIO23] value
+root@(none):/#
+```
+
 TODO
 
 <!-- EOF -->
