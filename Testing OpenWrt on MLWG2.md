@@ -682,10 +682,10 @@ spi_wait_nsec: 29
 
 Possible workarounds:
 
-1. Install OpenWrt from the slock MLWG2 bootloader
+1. Install OpenWrt from the stock MLWG2 bootloader
 2. Use commandline (sysupgrade) tool
 
-### Install OpenWrt from the slock MLWG2 bootloader
+### Install OpenWrt from the stock MLWG2 bootloader
 
 Logged into the TFTP server, copy the image file on the TFTP root directory
 
