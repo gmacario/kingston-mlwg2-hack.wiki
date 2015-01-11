@@ -1002,13 +1002,99 @@ Tested with
 * uci set wireless.@wifi-iface[0].encryption=none (default)
 * uci set wireless.@wifi-iface[0].encryption=psk2
 
-Verifying GPIO
---------------
+Installing additional packages
+------------------------------
 
-TODO
+### From commandline
 
 ```
-TODO
+# opkg update
+# opkg install git
 ```
+
+Test the correct installation of the `git` command
+
+```
+root@OpenWrt:/# git ls-remote git://git.openwrt.org/openwrt.git
+778ec528fe706365846a5787a0e47a8da3f9363c        HEAD
+778ec528fe706365846a5787a0e47a8da3f9363c        refs/heads/master
+778ec528fe706365846a5787a0e47a8da3f9363c        refs/remotes/trunk
+root@OpenWrt:/#
+```
+
+### From LuCI
+
+Browse LuCI homepage (example: http://192.168.64.90/), then
+
+System > Software
+
+Download and install package: git
+
+Saving OpenWrt configuration
+----------------------------
+
+LuCI: System > Backup / Flash Firmware
+
+Then select "Download backup" to generate an archive and
+download it from the browser.
+
+Result saved as ~/Downloads/backup-OpenWrt-2015-01-11.tar.gz
+
+```
+$ tar tvfz ~/Downloads/backup-OpenWrt-2015-01-11.tar.gz
+-rw-r--r-- root/root       806 2015-01-07 14:07 etc/config/ddns
+-rw-r--r-- root/root     10856 2015-01-07 14:07 etc/config/ddns.sample
+-rw-r--r-- root/root       738 2015-01-07 14:09 etc/config/dhcp
+-rw-r--r-- root/root       134 2015-01-07 14:07 etc/config/dropbear
+-rw-r--r-- root/root      3887 2015-01-07 14:08 etc/config/firewall
+-rw-r--r-- root/root       151 2015-01-07 14:09 etc/config/fstab
+-rw-r--r-- root/root       624 2015-01-07 14:09 etc/config/luci
+-rw-r--r-- root/root       595 2015-01-07 14:09 etc/config/minidlna
+-rw-r--r-- root/root       529 2015-01-07 14:13 etc/config/network
+-rw-r--r-- root/root       594 2015-01-10 14:56 etc/config/system
+-rw-r--r-- root/root      2265 2015-01-07 14:08 etc/config/transmission
+-rw-r--r-- root/root       900 2015-01-07 14:09 etc/config/ucitrack
+-rw-r--r-- root/root       635 2015-01-07 14:09 etc/config/uhttpd
+-rw-r--r-- root/root       329 2015-01-10 18:37 etc/config/wireless
+-rw------- root/root       457 2015-01-07 14:10 etc/dropbear/dropbear_dss_host_key
+-rw------- root/root       805 2015-01-07 14:10 etc/dropbear/dropbear_rsa_host_key
+-rw-r--r-- root/root       123 2014-07-31 15:34 etc/group
+-rw-r--r-- root/root        20 2014-07-31 15:34 etc/hosts
+-rw-r--r-- root/root       101 2014-07-31 15:34 etc/inittab
+-rw-r--r-- root/root       190 2014-07-31 15:34 etc/passwd
+-rw-r--r-- root/root       530 2014-10-20 20:55 etc/profile
+-rw-r--r-- root/root       132 2014-07-31 15:34 etc/rc.local
+-rw------- root/root       132 2015-01-10 14:48 etc/shadow
+-rw-r--r-- root/root         9 2014-07-31 15:34 etc/shells
+-rw-r--r-- root/root       913 2014-08-20 22:37 etc/sysctl.conf
+
+$
+```
+
+Testing "Reset" pin
+-------------------
+
+First save your custom OpenWrt configuration (see above).
+
+With the device running, insert a paper clip to press and hold the reset button
+for about 10 seconds then release.
+If you are watching the console....it should say "FACTORY RESET"
+
+This should reset the device to the OpenWrt defaults....
+
+==> (2015-01-11 09:16 CET) Does not work on my MLWG2
+(tested with image 2015-01-09 14:19 image by ldpinney `openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin`
+built from OpenWrt Chaos Calmer r43860)
+
+Alternatively, from LuCI
+LuCI: System > Backup / Flash Firmware
+select "Perform reset" to reset to defaults.
+Confirm when requested, the browser will show
+
+> Waiting for changes to be applied...
+
+Then reboot with default configuration.
+
+TODO
 
 <!-- EOF -->
