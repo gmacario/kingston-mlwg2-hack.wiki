@@ -1386,6 +1386,21 @@ root@(none):/# cat /tmp/buttons_off.txt
 root@(none):/#
 ```
 
+Inspecting `/sys/class/gpio`
+
+```
+root@(none):/# ls -la /sys/class/gpio/
+drwxr-xr-x    2 root     root             0 Jan  1 00:03 .
+drwxr-xr-x   19 root     root             0 Jan  1 00:00 ..
+--w-------    1 root     root          4096 Jan  1 00:03 export
+lrwxrwxrwx    1 root     root             0 Jan  1 00:03 gpiochip0 -> ../../devices/10000000.palmbus/10000600.gpio/gpio/gpiochip0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:03 gpiochip24 -> ../../devices/10000000.palmbus/10000638.gpio/gpio/gpiochip24
+lrwxrwxrwx    1 root     root             0 Jan  1 00:03 gpiochip40 -> ../../devices/10000000.palmbus/10000660.gpio/gpio/gpiochip40
+lrwxrwxrwx    1 root     root             0 Jan  1 00:03 gpiochip72 -> ../../devices/10000000.palmbus/10000688.gpio/gpio/gpiochip72
+--w-------    1 root     root          4096 Jan  1 00:03 unexport
+root@(none):/#
+```
+
 TODO
 
 <!-- EOF -->
