@@ -23,7 +23,16 @@ Prerequisites
 Preparation
 -----------
 
-Connect the machine running the terminal emulator to the MLWG2 serial port.
+Connect the header of the USB-to-TTL dongle to the pins on the MLWG2
+
+| MLWG2 pin |  Signal | Notes                     |
+| ---------:| -------:| ------------------------- |
+|         1 | +3.3Vdc | DO NOT CONNECT            |
+|         2 |      TX | Connect to dongle pin "R" |
+|         3 |      RX | Connect to dongle pin "T" |
+|         4 |     GND | Connect to dongle pin "G" |
+
+Plug the USB-to-TTL dongle into the PC that will run the terminal emulator.
 
 Launch the terminal emulator to control the MLWG2 serial console
 * Parameters: COMx:57600,8,n,1
@@ -457,24 +466,24 @@ IP address in your local network and use Google DNS
 (replace `x` and `y` appropriately)
 
 ```
-$ uci set network.lan.netmask=255.255.255.0
-$ uci set network.lan.ipaddr=192.168.x.y
-$ uci set network.lan.gateway=192.168.x.z
-$ uci set network.lan.broadcast=192.168.x.255
-$ uci set network.lan.dns="8.8.4.4 8.8.8.8"
-$ uci commit network
+# uci set network.lan.netmask=255.255.255.0
+# uci set network.lan.ipaddr=192.168.x.y
+# uci set network.lan.gateway=192.168.x.z
+# uci set network.lan.broadcast=192.168.x.255
+# uci set network.lan.dns="8.8.4.4 8.8.8.8"
+# uci commit network
 ```
 
 As an alternative, directly edit file `/etc/config/network`
 
 ```
-$ vi /etc/config/network
+# vi /etc/config/network
 ```
 
 Then restart networking
 
 ```
-$ /etc/init.d/network restart
+# /etc/init.d/network restart
 ```
 
 Verify that the network configuration has changed accordingly
@@ -1400,6 +1409,50 @@ lrwxrwxrwx    1 root     root             0 Jan  1 00:03 gpiochip72 -> ../../dev
 --w-------    1 root     root          4096 Jan  1 00:03 unexport
 root@(none):/#
 ```
+
+## Testing latest MLWG2 firmware (2015-01-11 17:15 CET)
+
+### Flashing latest MLWG2 firmware (2015-01-11 17:15 CET)
+
+```
+$ cd build.local/20150111-1715-ldpinney_latest_files/
+$ md5sum openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+c5fb8e44af71640a31e427d3e569aa6c  openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+$
+```
+
+LuCI: System > Backup / Flash Firmware
+* Keep settings: Yes
+* Image: openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+
+Then select "Flash image..."
+
+Verify chechsum, then select "Proceed"
+
+When writing flash is complete the device will reboot and the new image will be loaded.
+
+```
+BusyBox v1.22.1 (2015-01-11 06:16:20 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ CHAOS CALMER (Bleeding Edge, r43927)
+ -----------------------------------------------------
+  * 1 1/2 oz Gin            Shake with a glassful
+  * 1/4 oz Triple Sec       of broken ice and pour
+  * 3/4 oz Lime Juice       unstrained into a goblet.
+  * 1 1/2 oz Orange Juice
+  * 1 tsp. Grenadine Syrup
+ -----------------------------------------------------
+root@OpenWrt:/#
+```
+
+### Testing buttons
 
 TODO
 
