@@ -237,21 +237,178 @@ openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
 gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫
 ```
 
+### (2015-01-12 18:00 CET) Another build from trunk@43949 + local_patches
 
-TODO TODO TODO TODO TODO TODO
+```
+build@1c118a3b61d1:~/openwrt$ tig log -q
+commit 17c27bda73efa8a87f36558d3888caa327c088dc
+Refs: try-new-patches, <gmacario/try-new-patches>
+Author: L. D. Pinney <ldpinney@gmail.com>
+Date:   Sun Jan 11 16:02:17 2015 -0600
+
+    add support for Kingston MLWG2
+
+    This patch adds support for the Kingston Mobilelite Wireless G2 (MLWG2)
+
+    http://wiki.openwrt.org/toh/kingston/mlwg2
+
+    https://github.com/gmacario/kingston-mlwg2-hack/wiki/Testing-OpenWrt-on-MLWG2
+
+    Tested-by: Gianpaolo Macario <gmacario@gmail.com>
+
+    Signed-off-by: L. D. Pinney <ldpinney@gmail.com>
+
+ target/linux/ramips/base-files/etc/board.d/01_leds |   4 +
+ .../linux/ramips/base-files/etc/board.d/02_network |   3 +
+ target/linux/ramips/base-files/etc/diag.sh         |   3 +
+ target/linux/ramips/base-files/lib/ramips.sh       |   3 +
+ .../ramips/base-files/lib/upgrade/platform.sh      |   1 +
+ target/linux/ramips/dts/MLWG2.dts                  | 118 +++++++++++++++++++++
+ target/linux/ramips/image/Makefile                 |   2 +
+ 7 files changed, 134 insertions(+)
+
+commit 4ce8281ed278b92d9497213349ffc053b8492851
+Author: Gianpaolo Macario <gmacario@gmail.com>
+Date:   Sun Jan 11 23:44:30 2015 +0000
+
+    Create empty file for the next patch to apply cleanly
+
+    Signed-off-by: Gianpaolo Macario <gmacario@gmail.com>
+
+ target/linux/ramips/dts/MLWG2.dts | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 6ef1cca844fc19bfb6cef8245fc01d73f861b40c
+Refs: master, <gmacario/master>, <origin/HEAD>, <origin/master>
+Author: cyrus <cyrus@3c298f89-4303-0410-b956-a3cf2f4a3e73>
+Date:   Mon Jan 12 12:40:08 2015 +0000
+
+    nftables: add missing patch
+
+    Signed-off-by: Steven Barth <steven@midlink.org>
+
+    git-svn-id: svn://svn.openwrt.org/openwrt/trunk@43949 3c298f89-4303-0410-b956-a3cf2f4a3e73
+
+ .../utils/nftables/patches/100-disable-doc-generation.patch       | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+commit 6bcd0968d86135d03460f8a5cb478b344f1cd8b0
+...
+```
+
+Compiling
+
+```
+$ make
+```
+Result: OK
+
+Copy MLWG2 images out of the container
+```
+$ cp bin/ramips/{md5sums,*-mlwg2-*.bin} /shared/output-20150112-1805
+```
+
+From the host, check MD5
+```
+$ cd ~/easy-build/build-openwrt/shared/output-20150112-1805
+$ md5sum *.bin
+$ grep mlwg2 md5sums  | md5sum -c -
+```
+
+Result: OK
+```
+gmacario@mv-linux-powerhorse:~⟫ cd ~/easy-build/build-openwrt/shared/output-20150112-1805
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output-20150112-1805⟫ md5sum *.bin
+a193f29cdf4af086f3d50e42f34c1e9b  openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
+c7a3fd5f50e8053160a71af58f864300  openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output-20150112-1805⟫ grep mlwg2 md5sums  | md5sum -c -
+openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin: OK
+openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output-20150112-1805⟫
+```
 
 Test the new OpenWrt image for MWLG2
 ====================================
 
-Upgrade device with the new image
+(2015-01-12 22:23 CET)
+Upgrade device with the new image (2015-01-12 18:05)
 
-TODO
-
-The serial console should then show
+Power up MLWG2, wait until serial console shows
 
 ```
-TODO
+procd: - init complete -
 ```
+
+From the PC browse LuCI (http://192.168.64.90/)
+
+* Username: root
+* Password: xxxx
+
+LuCI: System > Backup / Flash Firmware
+
+Flash new firmware image
+
+* Keep settings: Yes
+* Image: E:\temp\output-20150112-1805/openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+
+then select "Flash Firmware"
+
+> Flash Firmware - Verify
+>
+> The flash image was uploaded. Below is the checksum and file size listed,
+> compare them with the original file to ensure data integrity.
+> Click "Proceed" below to start the flash procedure.
+>
+> * Checksum: c7a3fd5f50e8053160a71af58f864300
+> * Size: 6.75 MB (15.38 MB available)
+> * Configuration files will be kept.
+
+OK, checksum matches ==> Select "Proceed"
+
+Watch the serial console to make sure the new kernel is loaded when the MLWG2 reboots.
+
+You should keep the original configuration, therefore after a while
+you will be prompted again from LuCI
+
+> * Username: root
+> * Password: xxx
+>
+> Powered by LuCI patches Branch (git-15.011.60122-a850efc) OpenWrt Chaos Calmer r43949
+
+OK, verified that the expected OpenWrt version (Chaos Chalmer r43949) is running.
+
+From a PC let us log into the MWLG2
+
+Notice that we have restored a custom configuration
+* changed device IP to 192.168.64.90 (default IP is 192.168.1.1)
+* have also set root password (so telnet is disabled while SSH is enabled)
+
+```
+$ ssh root@192.168.64.90
+root@192.168.64.90's password:
+
+
+BusyBox v1.22.1 (2015-01-12 17:55:47 UTC) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ CHAOS CALMER (Bleeding Edge, r43949)
+ -----------------------------------------------------
+  * 1 1/2 oz Gin            Shake with a glassful
+  * 1/4 oz Triple Sec       of broken ice and pour
+  * 3/4 oz Lime Juice       unstrained into a goblet.
+  * 1 1/2 oz Orange Juice
+  * 1 tsp. Grenadine Syrup
+ -----------------------------------------------------
+root@OpenWrt:~#
+```
+
+TODO TODO TODO TODO TODO TODO
 
 Inspect runtime
 ---------------
