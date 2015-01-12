@@ -29,6 +29,8 @@ When logged as root@container
 root@029a53d8cd99:/# su - build
 ```
 
+### Build OpenWrt from sources
+
 Logged as build@container
 
 ```
@@ -237,7 +239,9 @@ openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
 gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫
 ```
 
-### (2015-01-12 18:00 CET) Another build from trunk@43949 + local_patches
+### (2015-01-12 18:00 CET) Build OpenWrt trunk@43949 + local_patches
+
+This is https://github.com/gmacario/my-openwrt/tree/try-new-patches
 
 ```
 build@1c118a3b61d1:~/openwrt$ tig log -q
