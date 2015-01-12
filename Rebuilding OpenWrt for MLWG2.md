@@ -57,14 +57,6 @@ $ git format-patch master..try-new-patches
 
 TODO: sh ~/openwrt-local-patches.sh
 
-OLD
-```
-$ git checkout -b try-ldpinney-patch master
-$ cat ~/20150111-1715-ldpinney_latest_files/mlwg2.patch | patch -p1
-$ git add --all
-$ git commit -m "Apply 2015-01-11 17:15 CET patch patch by L.D.Pinney"
-```
-
 Configure OpenWrt
 
 ```
