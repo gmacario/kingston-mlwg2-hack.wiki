@@ -121,9 +121,9 @@ make: *** [world] Error 2
 build@1c118a3b61d1:~/openwrt$
 ```
 
-Install XML::Parser perl module
+Solution: Install XML::Parser perl module (TODO: add in Dockerfile)
 
-Logged as root@container (TODO: add in Dockerfile)
+Logged as root@container
 ```
 # apt-get -y install libxml-parser-perl
 ```
@@ -138,6 +138,113 @@ Then login again as build@container
 $ cd ~/openwrt
 $ make
 ```
+
+NOTE: local patches applied on master
+(git-svn-id: svn://svn.openwrt.org/openwrt/trunk@43942 3c298f89-4303-0410-b956-a3cf2f4a3e73)
+
+Result: SUCCESS
+```
+...
+ make[3] -C package/utils/busybox compile
+ make[3] -C package/utils/e2fsprogs compile
+ make[2] package/install
+ make[3] package/preconfig
+ make[2] target/install
+ make[3] -C target/linux install
+ make[2] package/index
+build@1c118a3b61d1:~/openwrt$
+```
+
+Inspecting results
+```
+build@1c118a3b61d1:~/openwrt$ ls -la bin/ramips/
+total 360316
+drwxr-xr-x 3 build build    4096 Jan 12 07:01 .
+drwxr-xr-x 3 build build    4096 Jan 12 00:58 ..
+-rw-r--r-- 1 build build    4711 Jan 12 07:01 md5sums
+-rw-r--r-- 1 build build 7995392 Jan 12 07:00 openwrt-ramips-mt7620-ArcherC20i-initramfs.bin
+-rw-r--r-- 1 build build 7995392 Jan 12 07:01 openwrt-ramips-mt7620-ArcherC20i-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648750 Jan 12 06:59 openwrt-ramips-mt7620-Lenovo-y1-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-Lenovo-y1-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648675 Jan 12 06:59 openwrt-ramips-mt7620-Lenovo-y1s-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-Lenovo-y1s-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648662 Jan 12 06:58 openwrt-ramips-mt7620-ai-br100-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-ai-br100-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648721 Jan 12 06:59 openwrt-ramips-mt7620-dir-810l-initramfs-uImage.bin
+-rw-r--r-- 1 build build 6648699 Jan 12 06:58 openwrt-ramips-mt7620-e1700-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-e1700-squashfs-factory.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-e1700-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648232 Jan 12 06:59 openwrt-ramips-mt7620-mlw221-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mlw221-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648215 Jan 12 06:59 openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648540 Jan 12 06:58 openwrt-ramips-mt7620-mt7620a-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mt7620a-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648738 Jan 12 06:58 openwrt-ramips-mt7620-mt7620a_mt7530-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mt7620a_mt7530-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648445 Jan 12 06:58 openwrt-ramips-mt7620-mt7620a_mt7610e-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mt7620a_mt7610e-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648738 Jan 12 06:58 openwrt-ramips-mt7620-mt7620a_v22sg-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mt7620a_v22sg-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648603 Jan 12 06:59 openwrt-ramips-mt7620-mzk-750dhp-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-mzk-750dhp-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648888 Jan 12 06:59 openwrt-ramips-mt7620-na930-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-na930-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 5898240 Jan 12 07:00 openwrt-ramips-mt7620-root.squashfs
+-rw-r--r-- 1 build build 6648629 Jan 12 06:58 openwrt-ramips-mt7620-rp_n53-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-rp_n53-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648295 Jan 12 06:59 openwrt-ramips-mt7620-rt-n14u-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-rt-n14u-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6646936 Jan 12 06:58 openwrt-ramips-mt7620-uImage-initramfs.bin
+-rw-r--r-- 1 build build 1103531 Jan 12 06:58 openwrt-ramips-mt7620-uImage.bin
+-rwxr-xr-x 1 build build 8693116 Jan 12 06:58 openwrt-ramips-mt7620-vmlinux-initramfs.bin
+-rwxr-xr-x 1 build build 8698120 Jan 12 06:58 openwrt-ramips-mt7620-vmlinux-initramfs.elf
+-rwxr-xr-x 1 build build 3223164 Jan 12 06:58 openwrt-ramips-mt7620-vmlinux.bin
+-rwxr-xr-x 1 build build 3228168 Jan 12 06:58 openwrt-ramips-mt7620-vmlinux.elf
+-rw-r--r-- 1 build build 6648848 Jan 12 06:59 openwrt-ramips-mt7620-whr-1166d-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-whr-1166d-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648680 Jan 12 06:59 openwrt-ramips-mt7620-whr-300hp2-initramfs-uImage.bin
+-rw-r--r-- 1 build build 6648761 Jan 12 06:59 openwrt-ramips-mt7620-whr-600d-initramfs-uImage.bin
+-rw-r--r-- 1 build build 6648226 Jan 12 06:59 openwrt-ramips-mt7620-wmr-300-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-wmr-300-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648193 Jan 12 06:59 openwrt-ramips-mt7620-wr8305rt-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:00 openwrt-ramips-mt7620-wr8305rt-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648256 Jan 12 06:59 openwrt-ramips-mt7620-wrtnode-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:01 openwrt-ramips-mt7620-wrtnode-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648174 Jan 12 07:00 openwrt-ramips-mt7620-wt3020-4M-initramfs-uImage.bin
+-rw-r--r-- 1 build build 6648180 Jan 12 07:00 openwrt-ramips-mt7620-wt3020-8M-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077922 Jan 12 07:01 openwrt-ramips-mt7620-wt3020-8M-squashfs-factory.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:01 openwrt-ramips-mt7620-wt3020-8M-squashfs-sysupgrade.bin
+-rw-r--r-- 1 build build 6648185 Jan 12 07:00 openwrt-ramips-mt7620-zbt-wa05-initramfs-uImage.bin
+-rw-r--r-- 1 build build 7077892 Jan 12 07:01 openwrt-ramips-mt7620-zbt-wa05-squashfs-sysupgrade.bin
+drwxr-xr-x 5 build build    4096 Jan 12 01:06 packages
+build@1c118a3b61d1:~/openwrt$
+```
+
+Copy MLWG2 images out of the container
+```
+$ cp bin/ramips/{md5sums,*-mlwg2-*.bin} /shared/output
+```
+
+From the host, check MD5
+```
+$ cd ~/easy-build/build-openwrt/shared/output
+$ md5sum *.bin
+$ grep mlwg2 md5sums  | md5sum -c -
+```
+
+Result: OK
+```
+gmacario@mv-linux-powerhorse:~⟫ cd ~/easy-build/build-openwrt/shared/output
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫ md5sum *.bin
+80efcbb45d7575c9f52fb22507329fe1  openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
+2eed9c4456381c04ee028d90a81b608a  openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫ grep mlwg2 md5sums  | md5sum -c -
+openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin: OK
+openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
+gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫
+```
+
 
 TODO TODO TODO TODO TODO TODO
 
@@ -181,6 +288,12 @@ TODO
 TODO
 ```
 
+### cat /proc/meminfo
+
+```
+TODO
+```
+
 ### cat /proc/mounts
 
 ```
@@ -206,6 +319,12 @@ TODO
 ```
 
 ### cat /etc/inittab
+
+```
+TODO
+```
+
+### cat /etc/init.d/rcS
 
 ```
 TODO
