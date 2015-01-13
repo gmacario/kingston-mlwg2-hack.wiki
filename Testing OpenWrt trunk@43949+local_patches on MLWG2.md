@@ -1,13 +1,14 @@
 Introduction
 ============
 
-TODO
+This page documents a few tests made on the [OpenWrt](https://openwrt.org/) image
+for the [Kingston MWLG2](http://wiki.openwrt.org/toh/kingston/mlwg2).
 
 Prerequisites
--------------------
+-------------
 
 * Flash image `openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin`
-as detailed in [[Rebuilding OpenWrt for MLWG2]]
+on your MLWG2 as detailed in [[Rebuilding OpenWrt for MLWG2]].
 
 ```
 gmacario@mv-linux-powerhorse:~⟫ cd ~/easy-build/build-openwrt/shared/output-20150112-1805
@@ -20,25 +21,31 @@ openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
 gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output-20150112-1805⟫
 ```
 
-* Connect to the device via serial console, telnet (if no root password), or ssh (if root password configured)
+* (Optional) A terminal emulator connected to MLWG2 serial console as
+described [here](http://wiki.openwrt.org/toh/kingston/mlwg2).
 
-Test the OpenWrt image for MWLG2
-================================
+* A controlling PC
 
-(2015-01-12 22:23 CET)
-Upgrade device with the new image (2015-01-12 18:05)
+Test the MLWG2 with OpenWrt
+===========================
 
-Power up MLWG2, wait until serial console shows
+Power up the MLWG2, wait until serial console shows
 
 ```
 procd: - init complete -
 ```
 
-From another PC, log into the MWLG2
+From another PC, log into the MLWG2.
 
-Notice that we have restored a custom configuration
-* changed device IP to 192.168.64.90 (default IP is 192.168.1.1)
-* have also set root password (so telnet is disabled while SSH is enabled)
+You may log into the MLWG2 via one of the following:
+1. Serial console (preferred): From the serial console, type "Enter"
+2. telnet (if no root password was configured in OpenWrt)
+3. ssh (if root password configured)
+
+The default IP address for the Ethernet interface is 192.168.1.1.
+
+Notice that you may use the `uci` command to reconfigure networking
+to take a free IP address of your local Ethernet.
 
 ```
 $ ssh root@192.168.64.90

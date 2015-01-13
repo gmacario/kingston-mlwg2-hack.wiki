@@ -1,7 +1,8 @@
 Introduction
 ============
 
-TODO
+This page explains how to create an [OpenWrt](https://openwrt.org/) image
+suitable to work on the [Kingston MWLG2](http://wiki.openwrt.org/toh/kingston/mlwg2).
 
 Build the container
 -------------------
@@ -29,7 +30,7 @@ When logged as root@container
 root@029a53d8cd99:/# su - build
 ```
 
-### Build OpenWrt from sources
+### Build OpenWrt from sources (first attempt)
 
 (2015-01-12 00:10 CET)
 
@@ -43,7 +44,7 @@ $ git checkout master
 $ git pull --all --prune
 ```
 
-Apply incoming patch  https://patchwork.ozlabs.org/patch/427530/
+Apply incoming patch https://patchwork.ozlabs.org/patch/427530/
 
 ```
 $ git checkout -b try-new-patches master
@@ -59,7 +60,11 @@ You may recreate the patch series with the following command
 $ git format-patch master..try-new-patches
 ```
 
-TODO: sh ~/openwrt-local-patches.sh
+**TIP**: If you create a script inside `easy-build/build-openwrt/build.local`
+before building the container and put the commands above, you may just execute
+```
+$ sh ~/openwrt-local-patches.sh
+```
 
 Configure OpenWrt
 
@@ -241,7 +246,7 @@ openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
 gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output⟫
 ```
 
-### (2015-01-12 18:00 CET) Build OpenWrt trunk@43949 + local_patches
+### (2015-01-12 18:00 CET) Build OpenWrt (trunk@43949 + local_patches)
 
 Tree saved as https://github.com/gmacario/my-openwrt/tree/try-new-patches
 
@@ -333,10 +338,9 @@ openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin: OK
 gmacario@mv-linux-powerhorse:~/easy-build/build-openwrt/shared/output-20150112-1805⟫
 ```
 
-Test the new OpenWrt image for MWLG2
-====================================
+Upgrade the MLWG2 with the new OpenWrt image
+============================================
 
-(2015-01-12 22:23 CET)
 Upgrade device with the new image (2015-01-12 18:05)
 
 Power up MLWG2, wait until serial console shows
@@ -414,93 +418,7 @@ Enter 'help' for a list of built-in commands.
 root@OpenWrt:~#
 ```
 
-TODO TODO TODO TODO TODO TODO
-
-Inspect runtime
----------------
-
-### cat /proc/version
-
-```
-TODO
-```
-
-### cat /proc/cmdline
-
-```
-TODO
-```
-
-### cat /proc/cpuinfo
-
-```
-TODO
-```
-
-### cat /proc/filesystems
-
-```
-TODO
-```
-
-### cat /proc/meminfo
-
-```
-TODO
-```
-
-### cat /proc/mounts
-
-```
-TODO
-```
-
-### cat /proc/mtd
-
-```
-TODO
-```
-
-### ls -la /
-
-```
-TODO
-```
-
-### ls -la /etc
-
-```
-TODO
-```
-
-### cat /etc/inittab
-
-```
-TODO
-```
-
-### cat /etc/init.d/rcS
-
-```
-TODO
-```
-
-Verify networking
------------------
-
-### ifconfig -a
-
-```
-TODO
-```
-
-Verify GPIO
------------------
-
-### TODO
-
-```
-TODO
-```
+You may now proceed with
+[[Testing OpenWrt trunk@43949+local_patches on MLWG2]].
 
 <!-- EOF -->
