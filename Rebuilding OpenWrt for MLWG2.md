@@ -122,7 +122,7 @@ make: *** [world] Error 2
 build@1c118a3b61d1:~/openwrt$
 ```
 
-Solution: Install XML::Parser perl module (TODO: add in Dockerfile)
+Solution: Install XML::Parser perl module (https://github.com/gmacario/easy-build/issues/94)
 
 Logged as root@container
 ```
