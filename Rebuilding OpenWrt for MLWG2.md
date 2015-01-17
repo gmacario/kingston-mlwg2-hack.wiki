@@ -4,33 +4,107 @@ Introduction
 This page explains how to create an [OpenWrt](https://openwrt.org/) image
 suitable to work on the [Kingston MWLG2](http://wiki.openwrt.org/toh/kingston/mlwg2).
 
-Build the container
--------------------
+Prerequisites
+-------------
+
+* A PC running [Docker](https://www.docker.com/) and [git](http://git-scm.com/) (tested with [Ubuntu 14.04.1 64-bit](http://www.ubuntu.com/))
+* A fast Internet connection
+
+Installing easy-build
+=====================
+
+Install the [gmacario/easy-build](https://github.com/gmacario/easy-build)
+package by opening a shell and typing the following command:
 
 ```
-$ cd easy-build/openwrt
+$ git clone https://github.com/gmacario/easy-build.git
 ```
 
-Copy your local patches, custom scripts, etc to `easy-build/openwrt/build.local`
+Building OpenWrt images inside a container
+==========================================
+
+(Optional) Build a customized Docker image
+------------------------------------------
+
+The Docker image `gmacario/build-openwrt` is publicly available from Docker Hub.
+If you are not happy with the default image you may easily customize it
+as explained in this section.
+
+```
+$ cd easy-build/build-openwrt
+```
+
+Copy any local patches, custom scripts, etc to `easy-build/build-openwrt/build.local`
 
 ```
 $ ./build.sh
 ```
 
+All the files under `build.local/` will then be copied inside your custom Docker image.
+
 Run the container
 -----------------
 
 ```
+$ cd easy-build/openwrt
 $ ./run.sh
 ```
 
-When logged as root@container
+Logged as root@container, you may install additional Ubuntu packages if needed,
+or just switch to the non-root user which will be used for building the
+OpenWrt images.
+
+Notice that if you have already run the container once, as an optimization
+procedure the script will restart it rather than creating a new one.
+If you really want to create a fresh container from the Docker image,
+please read inside the `run.sh` how to handle such case.
 
 ```
 root@029a53d8cd99:/# su - build
 ```
 
-### Build OpenWrt from sources (first attempt)
+Usage Examples
+--------------
+
+### Build Barrier Breaker images
+
+TODO
+
+Logged as build@container
+
+```
+$ cd ~/openwrt
+$ git checkout TODO
+$ git pull --all --prune
+$ make menuconfig
+$ make
+```
+
+Result: TODO
+
+### Build Chaos Calmer (trunk) images
+
+TODO
+
+Logged as build@container
+
+```
+$ cd ~/openwrt
+$ git pull --all --prune
+$ make menuconfig
+$ make
+```
+
+Result: TODO
+
+
+### Build a customized image based on OpenWrt trunk plus local patches
+
+**NOTE**: MLWG2 support is integrated in OpenWrt trunk
+since [Revision 43990](https://dev.openwrt.org/changeset/43990).
+
+The procedure detailed below was actually used for testing the patch
+before it was merged into trunk.
 
 (2015-01-12 00:10 CET)
 
@@ -38,8 +112,8 @@ Logged as build@container
 
 ```
 $ cd ~/openwrt
-$ git config --global user.email "gmacario@gmail.com"
-$ git config --global user.name "Gianpaolo Macario"
+$ git config --global user.name "John Doe"
+$ git config --global user.email "john.doe@gmail.com"
 $ git checkout master
 $ git pull --all --prune
 ```
@@ -60,11 +134,14 @@ You may recreate the patch series with the following command
 $ git format-patch master..try-new-patches
 ```
 
-**TIP**: If you create a script inside `easy-build/build-openwrt/build.local`
-before building the container and put the commands above, you may just execute
+**TIP**: If you create a script with the commands above
+and save it as `openwrt-local-patches.sh` inside
+`easy-build/build-openwrt/build.local` before building the Docker image,
+when the container is running you may simply execute
 ```
 $ sh ~/openwrt-local-patches.sh
 ```
+and your local patches will automagically be applied.
 
 Configure OpenWrt
 
@@ -122,7 +199,7 @@ make: *** [world] Error 2
 build@1c118a3b61d1:~/openwrt$
 ```
 
-Solution: Install XML::Parser perl module (https://github.com/gmacario/easy-build/issues/94)
+Solution: Install XML::Parser perl module (fixed in https://github.com/gmacario/easy-build/issues/94)
 
 Logged as root@container
 ```
