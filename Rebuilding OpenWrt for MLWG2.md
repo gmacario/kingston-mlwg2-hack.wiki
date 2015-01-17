@@ -7,7 +7,8 @@ suitable to work on the [Kingston MWLG2](http://wiki.openwrt.org/toh/kingston/ml
 Prerequisites
 -------------
 
-* A PC running [Docker](https://www.docker.com/) and [git](http://git-scm.com/) (tested with [Ubuntu 14.04.1 64-bit](http://www.ubuntu.com/))
+* A PC running [Docker](https://www.docker.com/) and [git](http://git-scm.com/)
+(tested with [Ubuntu 14.04.1 64-bit](http://www.ubuntu.com/))
 * A fast Internet connection
 
 Installing easy-build
@@ -34,13 +35,15 @@ as explained in this section.
 $ cd easy-build/build-openwrt
 ```
 
-Copy any local patches, custom scripts, etc to `easy-build/build-openwrt/build.local`
+Copy any local patches, custom scripts, etc
+to `easy-build/build-openwrt/build.local`
 
 ```
 $ ./build.sh
 ```
 
-All the files under `build.local/` will then be copied inside your custom Docker image.
+All the files under `build.local/` will then be copied inside
+your custom Docker image.
 
 Run the container
 -----------------
@@ -84,18 +87,41 @@ Result: TODO
 
 ### Build Chaos Calmer (trunk) images
 
-TODO
+(2015-01-17 09:00 CET)
+Tested with openwrt
+git-svn-id: svn://svn.openwrt.org/openwrt/trunk@43990 3c298f89-4303-0410-b956-a3
 
 Logged as build@container
 
 ```
 $ cd ~/openwrt
+$ git checkout master
 $ git pull --all --prune
 $ make menuconfig
 $ make
 ```
 
-Result: TODO
+The resulting files will be saved under `bin/`; for instance, the images for the
+MLWG2 are in file `rarmips-mt7620-mlwg2-*.bin` under `bin/ramips/openwrt/`.
+You should also find a `md5sums` file containing the checksums.
+
+You can export the generated files either by copying them (as root)
+to the `/shared` directory of the container which is shared with host running
+Docker. Example:
+```
+root@9cbdcdd96eb6:/# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} /shared
+root@9cbdcdd96eb6:/# ls -la /shared
+total 13424
+drwxrwxr-x   2 vagrant vagrant    4096 Jan 17 09:55 .
+drwxr-xr-x 130 root    root       4096 Jan 17 09:20 ..
+-rw-r--r--   1 root    root       5033 Jan 17 09:55 md5sums
+-rw-r--r--   1 root    root    6645302 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
+-rw-r--r--   1 root    root    7077892 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+root@9cbdcdd96eb6:/#
+```
+
+Alternatively, you may use either the `scp` or `rsync` commands to deploy
+the files to a remote server running ssh.
 
 
 ### Build a customized image based on OpenWrt trunk plus local patches
@@ -107,7 +133,6 @@ The procedure detailed below was actually used for testing the patch
 before it was merged into trunk.
 
 (2015-01-12 00:10 CET)
-
 Logged as build@container
 
 ```
