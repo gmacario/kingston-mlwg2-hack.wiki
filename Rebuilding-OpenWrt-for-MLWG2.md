@@ -118,6 +118,7 @@ Docker. You may also want to export the OpenWrt `.config` file which
 you used to build the images. Example:
 ```
 root@9cbdcdd96eb6:/# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} /shared
+root@9cbdcdd96eb6:/# cp ~build/openwrt/.config /shared/my.config
 root@9cbdcdd96eb6:/# ls -la /shared
 total 13424
 drwxrwxr-x   2 vagrant vagrant    4096 Jan 17 09:55 .
