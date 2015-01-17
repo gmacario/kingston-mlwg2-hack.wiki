@@ -94,9 +94,9 @@ As of 2015-01-17, Chaos Chalmer is the development branch of OpenWrt.
 **NOTE**: MLWG2 is supported by OpenWrt trunk since
 [Revision 43990](https://dev.openwrt.org/changeset/43990).
 
-(2015-01-17 09:00 CET)
+(2015-01-17 22:30 CET)
 Tested with openwrt
-git-svn-id: svn://svn.openwrt.org/openwrt/trunk@43990 3c298f89-4303-0410-b956-a3
+git-svn-id: svn://svn.openwrt.org/openwrt/trunk@44017 3c298f89-4303-0410-b956-a3cf2f4a3e73
 
 Logged as build@container
 
@@ -117,17 +117,20 @@ to the `/shared` directory of the container which is shared with host running
 Docker. You may also want to export the OpenWrt `.config` file which
 you used to build the images. Example:
 ```
-root@9cbdcdd96eb6:/# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} /shared
-root@9cbdcdd96eb6:/# cp ~build/openwrt/.config /shared/my.config
-root@9cbdcdd96eb6:/# ls -la /shared
-total 13424
-drwxrwxr-x   2 vagrant vagrant    4096 Jan 17 09:55 .
-drwxr-xr-x 130 root    root       4096 Jan 17 09:20 ..
--rw-r--r--   1 root    root       5033 Jan 17 09:55 md5sums
--rw-r--r--   1 root    root     157623 Jan 17 09:00 my.config
--rw-r--r--   1 root    root    6645302 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
--rw-r--r--   1 root    root    7077892 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
-root@9cbdcdd96eb6:/#
+root@41e27e6354f8:~# cd /shared
+root@41e27e6354f8:/shared# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} .
+root@41e27e6354f8:/shared# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} my.config
+cp: target 'my.config' is not a directory
+root@41e27e6354f8:/shared# cp ~build/openwrt/.config my.config
+root@41e27e6354f8:/shared# ls -la /shared
+total 13604
+drwxrwxr-x   5 vagrant vagrant    4096 Jan 17 22:52 .
+drwxr-xr-x 126 root    root       4096 Jan 17 11:48 ..
+-rw-r--r--   1 root    root       5033 Jan 17 22:51 md5sums
+-rw-r--r--   1 root    root     158176 Jan 17 22:52 my.config
+-rw-r--r--   1 root    root    6656208 Jan 17 22:51 openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
+-rw-r--r--   1 root    root    7077892 Jan 17 22:51 openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
+root@41e27e6354f8:/shared#
 ```
 
 Alternatively, you may use either the `scp` or `rsync` commands to deploy
