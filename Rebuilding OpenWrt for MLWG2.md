@@ -71,7 +71,9 @@ Usage Examples
 
 ### Build Barrier Breaker images
 
-TODO
+As of 2015-01-17, Barrier Breaker is the stable branch of OpenWrt.
+
+**TODO**: Backport [Changeset 43990](https://dev.openwrt.org/changeset/43990)
 
 Logged as build@container
 
@@ -86,6 +88,11 @@ $ make
 Result: TODO
 
 ### Build Chaos Calmer (trunk) images
+
+As of 2015-01-17, Chaos Chalmer is the development branch of OpenWrt.
+
+**NOTE**: MLWG2 is supported by OpenWrt trunk since
+[Revision 43990](https://dev.openwrt.org/changeset/43990).
 
 (2015-01-17 09:00 CET)
 Tested with openwrt
@@ -107,7 +114,8 @@ You should also find a `md5sums` file containing the checksums.
 
 You can export the generated files either by copying them (as root)
 to the `/shared` directory of the container which is shared with host running
-Docker. Example:
+Docker. You may also want to export the OpenWrt `.config` file which
+you used to build the images. Example:
 ```
 root@9cbdcdd96eb6:/# cp ~build/openwrt/bin/ramips/{md5sums,*-mlwg2-*} /shared
 root@9cbdcdd96eb6:/# ls -la /shared
@@ -115,6 +123,7 @@ total 13424
 drwxrwxr-x   2 vagrant vagrant    4096 Jan 17 09:55 .
 drwxr-xr-x 130 root    root       4096 Jan 17 09:20 ..
 -rw-r--r--   1 root    root       5033 Jan 17 09:55 md5sums
+-rw-r--r--   1 root    root     157623 Jan 17 09:00 my.config
 -rw-r--r--   1 root    root    6645302 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-initramfs-uImage.bin
 -rw-r--r--   1 root    root    7077892 Jan 17 09:55 openwrt-ramips-mt7620-mlwg2-squashfs-sysupgrade.bin
 root@9cbdcdd96eb6:/#
@@ -126,11 +135,9 @@ the files to a remote server running ssh.
 
 ### Build a customized image based on OpenWrt trunk plus local patches
 
-**NOTE**: MLWG2 support is integrated in OpenWrt trunk
-since [Revision 43990](https://dev.openwrt.org/changeset/43990).
-
 The procedure detailed below was actually used for testing the patch
-before it was merged into trunk.
+before it was merged into trunk with
+[Changeset 43990](https://dev.openwrt.org/changeset/43990)
 
 (2015-01-12 00:10 CET)
 Logged as build@container
