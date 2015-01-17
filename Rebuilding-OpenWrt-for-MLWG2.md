@@ -109,7 +109,7 @@ $ make
 ```
 
 The resulting files will be saved under `bin/`; for instance, the images for the
-MLWG2 are in file `rarmips-mt7620-mlwg2-*.bin` under `bin/ramips/openwrt/`.
+MLWG2 are in file `ramips-mt7620-mlwg2-*.bin` under `bin/ramips/openwrt/`.
 You should also find a `md5sums` file containing the checksums.
 
 You can export the generated files either by copying them (as root)
