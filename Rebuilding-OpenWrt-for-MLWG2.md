@@ -73,7 +73,7 @@ Usage Examples
 
 As of 2015-01-17, Barrier Breaker is the stable branch of OpenWrt.
 
-**TODO**: Backport [Changeset 43990](https://dev.openwrt.org/changeset/43990)
+**UPDATE**: [Changeset 44160](https://dev.openwrt.org/changeset/44160) adds support to MLWG2 in Barrier Breaker.
 
 Logged as build@container
 
