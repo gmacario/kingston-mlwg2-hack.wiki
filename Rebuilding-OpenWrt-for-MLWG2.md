@@ -71,17 +71,29 @@ Usage Examples
 
 ### Build Barrier Breaker images
 
-As of 2015-01-17, Barrier Breaker is the stable branch of OpenWrt.
+As of 2015-01-31, Barrier Breaker is the stable branch of OpenWrt.
 
-**UPDATE**: [Changeset 44160](https://dev.openwrt.org/changeset/44160) adds support to MLWG2 in Barrier Breaker.
+Support to MLWG2 was added in Barrier Breaker with [Changeset 44160](https://dev.openwrt.org/changeset/44160).
 
 Logged as build@container
 
 ```
-$ cd ~/openwrt
-$ git checkout TODO
+$ git clone git://git.openwrt.org/14.07/openwrt.git ~/openwrt-bb
+$ cd ~/openwrt-bb
 $ git pull --all --prune
 $ make menuconfig
+```
+
+Choose the following OpenWrt Configuration
+
+* Target System: Ralink RT288x/RT3xxx
+* Subtarget: MT7620n based boards
+* Target Profile: Default Profile
+* Target Images --->
+    * ramdisk: Y
+    * squashfs: Y
+
+```
 $ make
 ```
 
