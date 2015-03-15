@@ -249,7 +249,7 @@ System > Backup / Flash Firmware
 In section "Flash new firmware image"
 
 * Keep settings: No
-* Image: Chhose File `mlwG2_v2.0.0.8.bin`
+* Image: Choose File `mlwG2_v2.0.0.8.bin`
 * then select "Flash image..."
 
 Verify that the printed checksum is equal to the local MD5SUM of the file. If correct, select "Proceed".
