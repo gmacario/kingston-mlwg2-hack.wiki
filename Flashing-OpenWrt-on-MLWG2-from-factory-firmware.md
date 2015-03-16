@@ -240,7 +240,7 @@ Linux version 2.6.36+ (root@CVS2) (gcc version 3.4.2) #2 Thu Sep 18 10:05:08 CST
 ...
 ```
 
-### 2015-03-16: Testing updated .bin file from Larry
+### 2015-03-16: Testing updated mlwG2_v2.0.1.3.bin file from Larry
 
 ```
 gmacario@ITM-GMACARIO-W7 ~
@@ -251,7 +251,7 @@ gmacario@ITM-GMACARIO-W7 ~
 $
 ```
 
-Write the `mlwG2_v2.0.1.3.bin` to the root directory of a FAT32-formatted USB pendrive, then turn on MLWG2.
+Write file `mlwG2_v2.0.1.3.bin` to the root directory of a FAT32-formatted USB pendrive, then turn on MLWG2.
 
 Result: kernel erased and device reset.
 Next time got a kernel panic:
@@ -296,7 +296,134 @@ I also find a couple of suspicious messages here:
 
 Serial console logfile: `20150316-0812-mlwg2.txt`
 
-TODO
+### 2015-03-16: Testing updated mlwG2_v2.0.1.4.bin file from Larry
+
+```
+gmacario@ITM-GMACARIO-W7 ~
+$ md5sum ~/Downloads/mlwG2_v2.0.1.4.bin
+00c09ec25857ff874b865c44e0ca6b6c */cygdrive/c/Users/gmacario/Downloads/mlwG2_v2.0.1.4.bin
+
+gmacario@ITM-GMACARIO-W7 ~
+$
+```
+
+Write file `mlwG2_v2.0.1.4.bin` to the root directory of a FAT32-formatted USB pendrive, then turn on MLWG2.
+
+Result: kernel and rootfs written to the MLWG2 flash, then correctly reloaded
+after the MLWG2 is reset.
+
+Pressing "ENTER" on the serial console you get an interactive OpenWrt shell:
+
+```
+
+
+
+BusyBox v1.22.1 (2015-03-14 22:48:43 CDT) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ BARRIER BREAKER (Barrier Breaker, r44697)
+ -----------------------------------------------------
+  * 1/2 oz Galliano         Pour all ingredients into
+  * 4 oz cold Coffee        an irish coffee mug filled
+  * 1 1/2 oz Dark Rum       with crushed ice. Stir.
+  * 2 tsp. Creme de Cacao
+ -----------------------------------------------------
+root@OpenWrt:/#
+```
+
+Verify kernel version:
+
+```
+root@OpenWrt:/# uname -a
+Linux OpenWrt 3.10.49 #1 Mon Mar 16 05:41:04 CDT 2015 mips GNU/Linux
+root@OpenWrt:/#
+```
+
+Inspect mounted filesystems:
+
+```
+root@OpenWrt:/# df -h
+Filesystem                Size      Used Available Use% Mounted on
+rootfs                    4.4M    276.0K      4.2M   6% /
+/dev/root                 2.8M      2.8M         0 100% /rom
+tmpfs                    30.2M     64.0K     30.1M   0% /tmp
+tmpfs                    30.2M     44.0K     30.2M   0% /tmp/root
+tmpfs                   512.0K         0    512.0K   0% /dev
+/dev/mtdblock5            4.4M    276.0K      4.2M   6% /overlay
+overlayfs:/overlay        4.4M    276.0K      4.2M   6% /
+root@OpenWrt:/#
+```
+
+Check networking (notice that I have no Ethernet cables plugged)
+
+```
+root@OpenWrt:/# ifconfig -a
+br-lan    Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          inet addr:192.168.1.1  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fd40:986:8cbe::1/60 Scope:Global
+          inet6 addr: fe80::226:b7ff:fe08:e0a2/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:27 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:0 (0.0 B)  TX bytes:2962 (2.8 KiB)
+
+eth0      Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          inet6 addr: fe80::226:b7ff:fe08:e0a2/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:20 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:0 (0.0 B)  TX bytes:3357 (3.2 KiB)
+          Interrupt:5
+
+eth0.1    Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:15 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:0 (0.0 B)  TX bytes:1766 (1.7 KiB)
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:2258 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:2258 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:153504 (149.9 KiB)  TX bytes:153504 (149.9 KiB)
+
+wlan0     Link encap:Ethernet  HWaddr 00:26:B7:08:E0:A2
+          inet6 addr: fe80::226:b7ff:fe08:e0a2/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:14 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:0 (0.0 B)  TX bytes:1720 (1.6 KiB)
+
+root@OpenWrt:/#
+```
+
+Force reboot
+
+```
+# sync
+# sync
+# halt
+```
+
+Notice that the Ralink factory firmware is loaded again.
+
+TODO: Perform flashing of OpenWrt from LuCI before rebooting
+
+Serial console logfile: `20150316-1245-mlwg2.txt`
+
 
 ## Restore MLWG2 Factory Firmware from OpenWrt
 
