@@ -22,7 +22,6 @@ Tested with the `G2.zip` file provided by Larry D. Pinney on 2015-03-08.
 
 ## Preparation
 
-
 Create a new test directory
 
 ```
@@ -90,6 +89,8 @@ Launch the terminal emulator to control the MLWG2 serial console
 Connect the Ethernet port in the MLWG2 to the TFTP server via the Ethernet cable
 
 ## Install OpenWrt from MLWG2 Factory Firmware
+
+(2015-03-15: Tested with `G2.zip/mlwG2_v2.0.0.9.bin`)
 
 Read and follow the instructions in the `README.txt` file.
 
@@ -238,6 +239,62 @@ Linux version 2.6.36+ (root@CVS2) (gcc version 3.4.2) #2 Thu Sep 18 10:05:08 CST
  The CPU feqenuce set to 580 MHz
 ...
 ```
+
+### 2015-03-16: Testing updated .bin file from Larry
+
+```
+gmacario@ITM-GMACARIO-W7 ~
+$ md5sum ~/Downloads/mlwG2_v2.0.1.3.bin
+7e03b452a8fb04dc1786cfcf104a98c5 */cygdrive/c/Users/gmacario/Downloads/mlwG2_v2.0.1.3.bin
+
+gmacario@ITM-GMACARIO-W7 ~
+$
+```
+
+Write the `mlwG2_v2.0.1.3.bin` to the root directory of a FAT32-formatted USB pendrive, then turn on MLWG2.
+
+Result: kernel erased and device reset.
+Next time got a kernel panic:
+
+```
+...
+[   20.060000] jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x004f0024: 0x4117 instead
+[   20.080000] jffs2: Further such events for this erase block will not be printed
+[   20.220000] jffs2: Cowardly refusing to erase blocks on filesystem with no valid JFFS2 nodes
+[   20.240000] jffs2: empty_blocks 83, bad_blocks 0, c->nr_blocks 146
+[   20.250000] VFS: Cannot open root device "(null)" or unknown-block(31,4): error -5
+[   20.270000] Please append a correct "root=" boot option; here are the available partitions:
+[   20.280000] 1f00             192 mtdblock0  (driver?)
+[   20.290000] 1f01              64 mtdblock1  (driver?)
+[   20.300000] 1f02              64 mtdblock2  (driver?)
+[   20.310000] 1f03           15744 mtdblock3  (driver?)
+[   20.320000] 1f04            9392 mtdblock4  (driver?)
+[   20.330000] 1f05           15872 mtdblock5  (driver?)
+[   20.340000] 1f06             320 mtdblock6  (driver?)
+[   20.350000] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(31,4)
+```
+
+On subsequent reboot the device reverts back to Ralink firmware.
+
+I tried the procedure a couple of times and always get the same result.
+
+I also find a couple of suspicious messages here:
+
+```
+[    0.430000] Creating 6 MTD partitions on "spi32766.0":
+[    0.440000] 0x000000000000-0x000000030000 : "u-boot"
+[    0.450000] 0x000000030000-0x000000040000 : "u-boot-env"
+[    0.470000] 0x000000040000-0x000000050000 : "factory"
+[    0.480000] 0x000000050000-0x000000fb0000 : "firmware"
+[    0.490000] 0x000000683eb9-0x000000fb0000 : "rootfs"
+[    0.500000] mtd: partition "rootfs" must either start or end on erase block boundary or be smaller than an erase block -- forcing read-only
+[    0.530000] mtd: device 4 (rootfs) set to be root filesystem
+[    0.540000] mtdsplit: no squashfs found in "spi32766.0"
+[    0.550000] 0x000000080000-0x000001030000 : "firmware"
+[    0.560000] mtd: partition "firmware" extends beyond the end of device "spi32766.0" -- size truncated to 0xf80000
+```
+
+Serial console logfile: `20150316-0812-mlwg2.txt`
 
 TODO
 
