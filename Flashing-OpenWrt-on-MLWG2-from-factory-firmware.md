@@ -424,6 +424,86 @@ TODO: Perform flashing of OpenWrt from LuCI before rebooting
 
 Serial console logfile: `20150316-1245-mlwg2.txt`
 
+### Testing files from Larry, 2015-03-18 02:32
+
+```
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-0232-ldpinney_new_G2_firmware_RFC
+$ md5sum *
+89927f8e461c54840e925b23c12581e0 *20150318-mail_ldpinney.pdf
+80bd26aa2146bbc9aad8c1f04dbd1a00 *mlwG2_v2.0.1.6.bin
+9d7b9dcf5e55c96b76f39d110cd8fb37 *openwrt-ramips-mt7620n-mlwg2-squashfs-sysupgrade.bin
+69a4adad18f0b27ffe8e62dbef6c6ced *README.txt
+
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-0232-ldpinney_new_G2_firmware_RFC
+$
+```
+
+Copy file `mlwG2_v2.0.1.6.bin` to the root directory of a FAT32-formatted USB Pendrive
+
+Press the "Power" button for 3 seconds, the blue LED should start blinking
+
+TODO
+
+### Testing files from Larry, 2015-03-18 22:02
+
+```
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-2202-ldpinney_new_G2_firmware_RFC
+$ md5sum *.bin
+4beaf60e6eae7e19481bc1b1ac6be68b *mlwG2_v2.A.0.0.bin
+cf59fd0af3fcf1fac470c5adecb9a853 *mlwG2_v2.A.B.0.bin
+
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-2202-ldpinney_new_G2_firmware_RFC
+$
+```
+
+With the factory firmware running on the MLWG2, inspect the contents of the `/sbin/upgrade.sh` script
+
+```
+BusyBox v1.12.1 (2014-09-18 09:46:08 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+# cat /sbin/upgrade.sh
+#! /bin/sh
+
+#FW_buf=`ls /media/*/Kingston_widrive_v*.*.*.bin`
+FW_buf=`ls /media/*/mlw5200fw_v*.*.*.bin`
+nvram upgrade $FW_buf
+
+FW_buf2=`ls /media/*/mlwG2_v*.*.*.bin`
+nvram upgrade $FW_buf2
+
+exit 0
+
+#
+```
+
+From the host, copy the first file (without the trailing `.0` in the filename) on the root direcotry of a FAT32-formatted USB Pendrive
+
+```
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-2202-ldpinney_new_G2_firmware_RFC
+$ cp mlwG2_v2.A.0.0.bin /cygdrive/h/mlwG2_v2.A.0.bin
+
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-2202-ldpinney_new_G2_firmware_RFC
+$ md5sum /cygdrive/h/mlwG2_v2.A.0.bin
+4beaf60e6eae7e19481bc1b1ac6be68b */cygdrive/h/mlwG2_v2.A.0.bin
+
+gmacario@ITM-GMACARIO-W7 /cygdrive/e/temp/OpenWrt_Kingston_MLWG2/20150318-2202-ldpinney_new_G2_firmware_RFC
+$
+```
+
+Power up MLWG2 and keep the power button pressed for three seconds.
+The "Internet" blue LED should turn on, then start blinking for one minute.
+
+The flashing process should not take more than 5 minutes, then the MLWG2 should reboot with the OpenWrt (minimalistic) firmware.
+
+FIXME: Got "Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(31,4)"
+
+If the MLWG2 is reset the factory Ralink firmware is loaded again.
+
+See boot log: TODO
+
+
+
 
 ## Restore MLWG2 Factory Firmware from OpenWrt
 
